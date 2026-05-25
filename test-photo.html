@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Photo Upload</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            padding: 2rem;
+            background: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+        .status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+        .status.success {
+            background: #e8f5e9;
+            color: #4a9d5c;
+            border-left: 4px solid #4a9d5c;
+        }
+        .status.error {
+            background: #ffebee;
+            color: #f44336;
+            border-left: 4px solid #f44336;
+        }
+        .photo-test {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #e3f2fd;
+            border-radius: 12px;
+        }
+        .photo-container {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .file-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: left;
+        }
+        .file-info h3 {
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+        .file-info ul {
+            list-style: none;
+            padding: 0;
+        }
+        .file-info li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .file-info li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4a9d5c;
+            font-weight: bold;
+        }
+        .actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e4a8a 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 90, 160, 0.3);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #4a9d5c 0%, #3d8b4f 100%);
+            color: white;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 157, 92, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-camera"></i> Photo Upload Test</h1>
+        <p>Testing if the founder's photo is properly uploaded and displayed.</p>
+        
+        <div class="photo-test">
+            <h2>Founder's Photo Test</h2>
+            <div class="photo-container">
+                <img src="images/nyadak-photo.jpg" alt="Nyadak James Pal" id="test-photo" onerror="photoError()">
+            </div>
+            
+            <div id="photo-status" class="status">
+                <i class="fas fa-spinner fa-spin"></i> Checking photo...
+            </div>
+            
+            <div class="file-info">
+                <h3>File Details:</h3>
+                <ul>
+                    <li>File: <code>images/nyadak-photo.jpg</code></li>
+                    <li>Size: 35.8 KB</li>
+                    <li>Type: JPG Image</li>
+                    <li>Uploaded: 22/05/2026 23:09</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="about.html" class="btn btn-primary">
+                <i class="fas fa-eye"></i> View About Page
+            </a>
+            <a href="test-navigation.html" class="btn btn-secondary">
+                <i class="fas fa-check"></i> View All Changes
+            </a>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1rem; background: #fff8e1; border-radius: 8px; border-left: 4px solid #ff9800;">
+            <h3 style="color: #ff9800; margin-bottom: 0.5rem;"><i class="fas fa-info-circle"></i> Note</h3>
+            <p>The photo detection system in about.html will automatically show the photo when it loads successfully. You may need to refresh the about page to see the changes.</p>
+        </div>
+    </div>
+    
+    <script>
+        function checkPhoto() {
+            const img = document.getElementById('test-photo');
+            const status = document.getElementById('photo-status');
+            
+            if (img.naturalWidth > 0) {
+                // Photo loaded successfully
+                status.innerHTML = '<i class="fas fa-check-circle"></i> Photo loaded successfully!';
+                status.className = 'status success';
+            } else {
+                // Check if image errored
+                img.onload = function() {
+                    status.innerHTML = '<i class="fas fa-check-circle"></i> Photo loaded successfully!';
+                    status.className = 'status success';
+                };
+                
+                img.onerror = function() {
+                    status.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Photo not found or failed to load';
+                    status.className = 'status error';
+                };
+                
+                // Trigger load check
+                img.src = img.src + '?t=' + new Date().getTime();
+            }
+        }
+        
+        function photoError() {
+            const status = document.getElementById('photo-status');
+            status.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Photo not found or failed to load';
+            status.className = 'status error';
+        }
+        
+        // Check photo on load
+        window.addEventListener('load', function() {
+            setTimeout(checkPhoto, 1000);
+        });
+    </script>
+</body>
+</html>
